@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ❤️</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#111;
+      overflow:hidden;
+      color:white;
+    }
+
+    .container{
+      text-align:center;
+      z-index:2;
+    }
+
+    h1{
+      font-size:55px;
+      margin-bottom:15px;
+    }
+
+    p{
+      font-size:20px;
+      opacity:0.9;
+      margin-bottom:10px;
+    }
+
+    .heart{
+      font-size:40px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.2);}
+      100%{transform:scale(1);}
+    }
+
+    .floating{
+      position:absolute;
+      color:rgba(255,255,255,0.2);
+      animation: float 8s linear infinite;
+      font-size:25px;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh);
+      }
+      to{
+        transform:translateY(-10vh);
+      }
+    }
+
+    button{
+      margin-top:20px;
+      padding:12px 25px;
+      border:none;
+      border-radius:30px;
+      background:white;
+      color:black;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    #hiddenMessage{
+      margin-top:20px;
+      display:none;
+      font-size:18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Happy Birthday ❤️</h1>
+
+    <p>Be happy today and enjoy properly.</p>
+    <p>And don’t drink too much 😭</p>
+
+    <div class="heart">❤️</div>
+
+    <button onclick="showMessage()">
+      Click Here
+    </button>
+
+    <div id="hiddenMessage">
+      Miss you idiot.
+    </div>
+  </div>
+
+  <script>
+    function showMessage(){
+      document.getElementById("hiddenMessage").style.display = "block";
+    }
+
+    for(let i=0;i<25;i++){
+      let heart=document.createElement("div");
+      heart.classList.add("floating");
+      heart.innerHTML="❤️";
+
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.animationDuration=(5+Math.random()*5)+"s";
+      heart.style.fontSize=(15+Math.random()*25)+"px";
+
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
